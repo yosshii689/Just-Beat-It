@@ -28,13 +28,16 @@ class PatternLoader(private val context: Context) {
             
             // ループ処理
             val loopedNotes = mutableListOf<Note>()
-            val patternDurationMs = 8 * 4 * (60_000 / 120.0) // 8小節 * 4拍 * (60000ms / 120BPM) = 16000ms calculation
-            // JSONから正確な長さを取るのが難しいので、8小節分(16秒)と仮定するか、最後のノート+1小節とするか。
-            // ここではエディタが8小節固定(120BPM)なので、16000ms周期でループさせる
-             // ただし、エディタのJSONにbarsPerPhraseが入っているのでそれを使いたいが、parseJsonはList<Note>しか返さない
-             // 簡易的に最後のノートの時間を見てループさせるより、明示的に16秒（エディタ仕様）でループさせる
+            val root = JSONObject(jsonString)
+            val bpm = root.optLong("bpm", 120L)
+            val barsPerPhrase = root.optLong("barsPerPhrase", 8L)
+            val phrasesArray = root.optJSONArray("phrases")
+            val phraseCount = phrasesArray?.length() ?: 1
             
-            val loopDuration = 16000L // 120BPM, 8bars = 16000ms
+            // 1小節のミリ秒 = (60000 / BPM) * 4拍
+            val barDurationMs = (60_000.0 / bpm) * 4
+            // 全体の長さ = フレーズ数 * 1フレーズの小節数 * 1小節の長さ
+            val loopDuration = (phraseCount * barsPerPhrase * barDurationMs).toLong()
             
             var currentOffset = 0L
             while (currentOffset < targetDurationMs) {

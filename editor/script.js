@@ -33,6 +33,8 @@ const prevPhraseBtn = document.getElementById('prevPhrase');
 const nextPhraseBtn = document.getElementById('nextPhrase');
 const addPhraseBtn = document.getElementById('addPhrase');
 const exportBtn = document.getElementById('exportBtn');
+const importBtn = document.getElementById('importBtn');
+const importInput = document.getElementById('importInput');
 const clearBtn = document.getElementById('clearBtn');
 const playhead = document.getElementById('playhead');
 
@@ -55,14 +57,14 @@ function createEmptyPhrase() {
 
 function initAudio() {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    
+
     // Load sound files
     const sounds = {
         bass: 'sounds/bassdrum.wav',
         snare: 'sounds/snaredrum.wav',
         hihat: 'sounds/hihatdrum.wav'
     };
-    
+
     Object.entries(sounds).forEach(([name, path]) => {
         fetch(path)
             .then(response => response.arrayBuffer())
@@ -77,7 +79,7 @@ function initAudio() {
 
 function playSound(type) {
     if (!audioBuffers[type] || !audioContext) return;
-    
+
     const source = audioContext.createBufferSource();
     source.buffer = audioBuffers[type];
     source.connect(audioContext.destination);
@@ -98,37 +100,37 @@ function renderBarNumbers() {
 function renderGrid() {
     grid.innerHTML = '';
     const phrase = phrases[currentPhraseIndex];
-    
+
     LANES.forEach(lane => {
         const laneDiv = document.createElement('div');
         laneDiv.className = 'lane';
         laneDiv.dataset.lane = lane;
-        
+
         for (let i = 0; i < TOTAL_CELLS; i++) {
             const cell = document.createElement('div');
             cell.className = 'cell';
             cell.dataset.index = i;
             cell.dataset.lane = lane;
-            
+
             // Add bar separator
             if (i % CELLS_PER_BAR === 0) {
                 cell.classList.add('bar-start');
             }
-            
+
             // Add beat highlight (every 2 cells = 1 beat)
             if (i % SUBDIVISIONS === 0) {
                 cell.classList.add('beat-start');
             }
-            
+
             // Set active state
             if (phrase[lane][i]) {
                 cell.classList.add('active', lane);
             }
-            
+
             cell.addEventListener('click', () => toggleNote(lane, i));
             laneDiv.appendChild(cell);
         }
-        
+
         grid.appendChild(laneDiv);
     });
 }
@@ -136,7 +138,7 @@ function renderGrid() {
 function toggleNote(lane, index) {
     const phrase = phrases[currentPhraseIndex];
     phrase[lane][index] = !phrase[lane][index];
-    
+
     // Update cell visually
     const cell = grid.querySelector(`.lane[data-lane="${lane}"] .cell[data-index="${index}"]`);
     if (phrase[lane][index]) {
@@ -161,7 +163,7 @@ function setupEventListeners() {
             updatePhraseInfo();
         }
     });
-    
+
     nextPhraseBtn.addEventListener('click', () => {
         if (currentPhraseIndex < phrases.length - 1) {
             currentPhraseIndex++;
@@ -169,62 +171,64 @@ function setupEventListeners() {
             updatePhraseInfo();
         }
     });
-    
+
     addPhraseBtn.addEventListener('click', () => {
         phrases.push(createEmptyPhrase());
         currentPhraseIndex = phrases.length - 1;
         renderGrid();
         updatePhraseInfo();
     });
-    
+
     playBtn.addEventListener('click', startPlayback);
     stopBtn.addEventListener('click', stopPlayback);
     exportBtn.addEventListener('click', exportToJSON);
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', handleImport);
     clearBtn.addEventListener('click', clearCurrentPhrase);
 }
 
 function startPlayback() {
     if (isPlaying) return;
-    
+
     // Resume audio context if suspended (Chrome autoplay policy)
     if (audioContext.state === 'suspended') {
         audioContext.resume();
     }
-    
+
     isPlaying = true;
     playBtn.disabled = true;
     stopBtn.disabled = false;
-    
+
     const phrase = phrases[currentPhraseIndex];
     let currentCell = 0;
-    
+
     function tick() {
         if (!isPlaying) return;
-        
+
         // Play sounds for this cell
         LANES.forEach(lane => {
             if (phrase[lane][currentCell]) {
                 playSound(lane);
             }
         });
-        
+
         // Update playhead
         const progress = ((currentCell + 1) / TOTAL_CELLS) * 100;
         playhead.style.width = `${progress}%`;
-        
+
         // Highlight current column
         highlightColumn(currentCell);
-        
+
         currentCell++;
-        
+
         if (currentCell >= TOTAL_CELLS) {
             // Loop or stop
             currentCell = 0;
         }
-        
+
         playbackTimer = setTimeout(tick, EIGHTH_NOTE_MS);
     }
-    
+
     tick();
 }
 
@@ -240,7 +244,7 @@ function stopPlayback() {
 function highlightColumn(index) {
     // Remove previous highlights
     clearHighlight();
-    
+
     // Add highlight to current column
     LANES.forEach(lane => {
         const cell = grid.querySelector(`.lane[data-lane="${lane}"] .cell[data-index="${index}"]`);
@@ -272,7 +276,7 @@ function exportToJSON() {
         phrases: phrases.map((phrase, phraseIndex) => {
             const notes = [];
             const phraseStartMs = phraseIndex * BARS_PER_PHRASE * BEATS_PER_BAR * (60000 / BPM);
-            
+
             LANES.forEach(lane => {
                 phrase[lane].forEach((isActive, cellIndex) => {
                     if (isActive) {
@@ -284,17 +288,17 @@ function exportToJSON() {
                     }
                 });
             });
-            
+
             // Sort by time
             notes.sort((a, b) => a.timeMs - b.timeMs);
-            
+
             return {
                 phraseIndex: phraseIndex,
                 notes: notes
             };
         })
     };
-    
+
     // Download as JSON file
     const blob = new Blob([JSON.stringify(output, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -303,4 +307,71 @@ function exportToJSON() {
     a.download = 'justbeatit_pattern.json';
     a.click();
     URL.revokeObjectURL(url);
+}
+
+function handleImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const data = JSON.parse(e.target.result);
+            loadDataIntoEditor(data);
+        } catch (err) {
+            alert('JSONファイルの読み込みに失敗しました: ' + err.message);
+        }
+    };
+    reader.readAsText(file);
+
+    // Reset input so the same file can be selected again
+    event.target.value = '';
+}
+
+function loadDataIntoEditor(data) {
+    if (!data.phrases || !Array.isArray(data.phrases)) {
+        alert('無効なエディタデータです。');
+        return;
+    }
+
+    // BPMと小節数の整合性を一応確認
+    if (data.barsPerPhrase !== BARS_PER_PHRASE) {
+        if (!confirm(`警告: コンテンツの小節数(${data.barsPerPhrase})が現在のエディタの設定(${BARS_PER_PHRASE})と異なります。正しく表示されない可能性があります。続行しますか？`)) {
+            return;
+        }
+    }
+
+    // Stateのクリアと再構築
+    phrases = [];
+
+    data.phrases.forEach((phraseData) => {
+        const newPhrase = createEmptyPhrase();
+        const phraseOffsetMs = phraseData.phraseIndex * BARS_PER_PHRASE * BEATS_PER_BAR * (60000 / data.bpm);
+
+        phraseData.notes.forEach(note => {
+            // このフレーズ内の相対時間に変換
+            const relativeTimeMs = note.timeMs - phraseOffsetMs;
+
+            // 時間からインデックスを計算
+            const cellIndex = Math.round(relativeTimeMs / EIGHTH_NOTE_MS);
+
+            if (cellIndex >= 0 && cellIndex < TOTAL_CELLS) {
+                const lane = note.drumType.toLowerCase();
+                if (LANES.includes(lane)) {
+                    newPhrase[lane][cellIndex] = true;
+                }
+            }
+        });
+
+        phrases.push(newPhrase);
+    });
+
+    if (phrases.length === 0) {
+        phrases = [createEmptyPhrase()];
+    }
+
+    currentPhraseIndex = 0;
+    renderGrid();
+    updatePhraseInfo();
+    alert('インポートが完了しました。');
 }

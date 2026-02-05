@@ -7,75 +7,224 @@
       "phraseIndex": 0,
       "notes": [
         {
-          "timeMs": 0,
+          "timeMs": 750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 1000,
+          "timeMs": 1750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 2000,
+          "timeMs": 2750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 3000,
+          "timeMs": 3750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 4000,
+          "timeMs": 4750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 5000,
+          "timeMs": 5750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 6000,
+          "timeMs": 6750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 7000,
+          "timeMs": 7750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 7000,
+          "timeMs": 7750,
           "drumType": "HIHAT"
         },
         {
-          "timeMs": 8000,
+          "timeMs": 8750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 9000,
+          "timeMs": 9750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 10000,
+          "timeMs": 10750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 11000,
+          "timeMs": 11750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 12000,
+          "timeMs": 12750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 13000,
+          "timeMs": 13750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 14000,
+          "timeMs": 14750,
           "drumType": "BASS"
         },
         {
-          "timeMs": 15000,
+          "timeMs": 15750,
           "drumType": "SNARE"
         },
         {
-          "timeMs": 15000,
+          "timeMs": 15750,
+          "drumType": "HIHAT"
+        }
+      ]
+    },
+    {
+      "phraseIndex": 1,
+      "notes": [
+        {
+          "timeMs": 16250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 16750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 17250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 17750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 18250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 18750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 19250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 19750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 19750,
+          "drumType": "HIHAT"
+        },
+        {
+          "timeMs": 20250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 20750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 21250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 21750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 22250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 22750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 23250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 23750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 23750,
+          "drumType": "HIHAT"
+        },
+        {
+          "timeMs": 24250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 24750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 25250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 25750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 26250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 26750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 27250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 27750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 27750,
+          "drumType": "HIHAT"
+        },
+        {
+          "timeMs": 28250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 28750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 29250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 29750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 30250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 30750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 31250,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 31750,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 31750,
           "drumType": "HIHAT"
         }
       ]

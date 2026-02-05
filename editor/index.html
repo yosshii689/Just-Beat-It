@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Just Beat It - Note Editor</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -25,6 +27,8 @@
                 <button id="stopBtn" class="btn btn-stop" disabled>■ 停止</button>
             </div>
             <div class="export-controls">
+                <button id="importBtn" class="btn btn-secondary">⬆ JSONインポート</button>
+                <input type="file" id="importInput" accept=".json" style="display:none">
                 <button id="exportBtn" class="btn btn-export">📥 JSONエクスポート</button>
                 <button id="clearBtn" class="btn btn-danger">🗑 クリア</button>
             </div>
@@ -57,4 +61,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
