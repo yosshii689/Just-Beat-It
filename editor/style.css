@@ -1,0 +1,294 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #ff6b6b;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.phrase-controls,
+.playback-controls,
+.export-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#phraseInfo {
+    font-weight: bold;
+    min-width: 100px;
+    text-align: center;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background: #4ecdc4;
+    color: #1a1a2e;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-play {
+    background: #2ecc71;
+    color: #fff;
+    min-width: 100px;
+}
+
+.btn-stop {
+    background: #e74c3c;
+    color: #fff;
+    min-width: 100px;
+}
+
+.btn-export {
+    background: #9b59b6;
+    color: #fff;
+}
+
+.btn-danger {
+    background: #c0392b;
+    color: #fff;
+}
+
+/* Editor Wrapper */
+.editor-wrapper {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Lane Labels */
+.lane-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 32px; /* Align with grid (bar numbers height) */
+}
+
+.lane-label {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    min-width: 100px;
+}
+
+.lane-label.bass {
+    background: rgba(231, 76, 60, 0.3);
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+}
+
+.lane-label.snare {
+    background: rgba(52, 152, 219, 0.3);
+    border: 2px solid #3498db;
+    color: #3498db;
+}
+
+.lane-label.hihat {
+    background: rgba(46, 204, 113, 0.3);
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+}
+
+/* Grid Container */
+.grid-container {
+    flex: 1;
+    overflow-x: auto;
+}
+
+.bar-numbers {
+    display: flex;
+    height: 28px;
+    margin-bottom: 4px;
+}
+
+.bar-number {
+    flex: 1;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.bar-number:first-child {
+    border-left: none;
+}
+
+/* Grid */
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lane {
+    display: flex;
+    gap: 2px;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Bar separators */
+.cell.bar-start {
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Beat indicators */
+.cell.beat-start {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Note states */
+.cell.active.bass {
+    background: #e74c3c;
+    box-shadow: 0 0 12px rgba(231, 76, 60, 0.6);
+}
+
+.cell.active.snare {
+    background: #3498db;
+    box-shadow: 0 0 12px rgba(52, 152, 219, 0.6);
+}
+
+.cell.active.hihat {
+    background: #2ecc71;
+    box-shadow: 0 0 12px rgba(46, 204, 113, 0.6);
+}
+
+/* Playhead */
+.playback-indicator {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.playhead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    border-radius: 2px;
+    transition: width 0.05s linear;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column;
+    }
+    
+    .editor-wrapper {
+        flex-direction: column;
+    }
+    
+    .lane-labels {
+        flex-direction: row;
+        padding-top: 0;
+        margin-bottom: 8px;
+    }
+    
+    .lane-label {
+        flex: 1;
+        min-width: auto;
+    }
+    
+    .cell {
+        width: 32px;
+        height: 32px;
+    }
+}

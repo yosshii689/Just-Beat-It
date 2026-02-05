@@ -1,0 +1,84 @@
+{
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "barsPerPhrase": 8,
+  "phrases": [
+    {
+      "phraseIndex": 0,
+      "notes": [
+        {
+          "timeMs": 0,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 1000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 2000,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 3000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 4000,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 5000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 6000,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 7000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 7000,
+          "drumType": "HIHAT"
+        },
+        {
+          "timeMs": 8000,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 9000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 10000,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 11000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 12000,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 13000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 14000,
+          "drumType": "BASS"
+        },
+        {
+          "timeMs": 15000,
+          "drumType": "SNARE"
+        },
+        {
+          "timeMs": 15000,
+          "drumType": "HIHAT"
+        }
+      ]
+    }
+  ]
+}
