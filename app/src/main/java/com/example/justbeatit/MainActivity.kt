@@ -83,9 +83,10 @@ fun JustBeatItApp(
                 selectedDifficulty = gameState.difficulty,
                 onSelectDifficulty = { viewModel.setDifficulty(it) },
                 onOpenSettings = { viewModel.toggleSettings(true) },
-
                 onStartGame = { viewModel.startGame() },
                 onExitApp = onExitApp,
+                rhythmMode = gameState.rhythmMode,
+                onSelectRhythmMode = { viewModel.setRhythmMode(it) },
                 modifier = Modifier.fillMaxSize()
             )
         }

@@ -1,10 +1,21 @@
 package com.example.justbeatit.model
 
 /**
+ * リズムの生成モード
+ */
+enum class RhythmMode {
+    AUTO,   // 自動生成
+    CUSTOM  // 読み込み（実機では asset/patterns/justbeatit_pattern.json）
+}
+
+
+/**
  * ゲームの状態
  */
 data class GameState(
     val difficulty: Difficulty = Difficulty.NORMAL,
+    val rhythmMode: RhythmMode = RhythmMode.AUTO,
+
     val allNotes: List<Note> = emptyList(),  // 生成された全ノート
     val notes: List<Note> = emptyList(),     // 実際にプレイするノート（難易度でフィルタ済み）
     // 音量設定 (0.0 - 1.0)

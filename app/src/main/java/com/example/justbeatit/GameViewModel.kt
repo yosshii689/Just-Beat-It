@@ -6,12 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.justbeatit.game.DrumSoundPlayer
 import com.example.justbeatit.game.GameEngine
 import com.example.justbeatit.game.GameTimer
+import com.example.justbeatit.game.PatternLoader
 import com.example.justbeatit.game.RhythmGenerator
-import com.example.justbeatit.model.Difficulty
-import com.example.justbeatit.model.DrumType
-import com.example.justbeatit.model.GameState
-import com.example.justbeatit.model.HitResult
-import com.example.justbeatit.model.Note
+import com.example.justbeatit.model.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +30,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val gameEngine = GameEngine()
     private val gameTimer = GameTimer()
     private val rhythmGenerator = RhythmGenerator()
+    private val patternLoader = PatternLoader(application)
+
     
     private var gameLoopJob: Job? = null
     private var hitResultClearJob: Job? = null
@@ -48,6 +47,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(difficulty = difficulty)
         }
     }
+    
+    /**
+     * リズムモードを設定
+     */
+    fun setRhythmMode(mode: RhythmMode) {
+        _gameState.update {
+            it.copy(rhythmMode = mode)
+        }
+    }
+
     
     /**
      * 難易度に応じてノートをフィルタリング
@@ -69,9 +78,22 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
      * ゲームを開始
      */
     fun startGame() {
-        // ノート生成
-        val allNotes = rhythmGenerator.generate(GAME_DURATION_MS)
-        val filteredNotes = filterNotesByDifficulty(allNotes, _gameState.value.difficulty)
+        val currentState = _gameState.value
+        
+        // ノート生成・読み込み
+        val allNotes = if (currentState.rhythmMode == RhythmMode.CUSTOM) {
+            patternLoader.loadPatternFromJson("justbeatit_pattern.json", GAME_DURATION_MS) ?: rhythmGenerator.generate(GAME_DURATION_MS)
+        } else {
+            rhythmGenerator.generate(GAME_DURATION_MS)
+        }
+        
+        // カスタムモードの場合は難易度フィルタをかけずにそのまま再生
+        val filteredNotes = if (currentState.rhythmMode == RhythmMode.CUSTOM) {
+             allNotes
+        } else {
+             filterNotesByDifficulty(allNotes, currentState.difficulty)
+        }
+
         
         // ゲームをリセット
         gameEngine.reset()
